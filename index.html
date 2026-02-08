@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+#tap {
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-150px); }
+}
+
+#message {
+    display: none;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+<div id="tap">Tap for a surprise 💖</div>
+
+<div id="message">
+    <h1>Will you be mine? ❤️</h1>
+    <p>
+        From the moment you entered my life,<br>
+        everything started making sense.<br><br>
+        This Propose Day…<br>
+        I choose YOU 💍
+    </p>
+</div>
+
+<script>
+const tap = document.getElementById("tap");
+const message = document.getElementById("message");
+
+tap.addEventListener("click", () => {
+    tap.style.display = "none";
+    message.style.display = "block";
+
+    for(let i = 0; i < 30; i++){
+        setTimeout(createHeart, i * 100);
+    }
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+}
+</script>
+</body>
+</html>
