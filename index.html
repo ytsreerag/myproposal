@@ -1,100 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>For You ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Monika ❤️</title>
 
 <style>
-body {
-    margin: 0;
-    height: 100vh;
-    background: linear-gradient(135deg, #ff758c, #ff7eb3);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: 'Segoe UI', sans-serif;
-    overflow: hidden;
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  text-align:center;
 }
 
-#tap {
-    color: white;
-    font-size: 2rem;
-    cursor: pointer;
-    animation: pulse 1.5s infinite;
+.screen{
+  display:none;
+  color:#fff;
+  padding:20px;
 }
 
-@keyframes pulse {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
+.active{ display:block; }
+
+h1{ font-size:2.2rem; }
+p{ font-size:1.2rem; }
+
+button{
+  margin:10px;
+  padding:12px 28px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  background:white;
+  color:#ff5f7e;
+  font-weight:600;
 }
 
-.heart {
-    position: absolute;
-    color: red;
-    font-size: 20px;
-    animation: floatUp 3s linear forwards;
+button:hover{ transform:scale(1.05); }
+
+.dog{
+  font-size:90px;
+  animation:bounce 1.5s infinite;
 }
 
-@keyframes floatUp {
-    0% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(-150px); }
+@keyframes bounce{
+  0%,100%{ transform:translateY(0);}
+  50%{ transform:translateY(-15px);}
 }
 
-#message {
-    display: none;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    animation: fadeIn 2s forwards;
+/* roses falling */
+.rose{
+  position:absolute;
+  font-size:22px;
+  animation:fall 4s linear forwards;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+@keyframes fall{
+  0%{ transform:translateY(-50px); opacity:1;}
+  100%{ transform:translateY(100vh); opacity:0;}
+}
+
+.name{
+  font-size:3rem;
+  letter-spacing:6px;
+  margin-top:20px;
+  color:#fff;
+  text-shadow:0 0 10px #ff2f68;
 }
 </style>
 </head>
 
 <body>
-<div id="tap">Tap for a surprise 💖</div>
 
-<div id="message">
-    <h1>Will you be mine? ❤️</h1>
-    <p>
-        From the moment you entered my life,<br>
-        everything started making sense.<br><br>
-        This Propose Day…<br>
-        I choose YOU 💍
-    </p>
+<!-- Screen 1 -->
+<div id="s1" class="screen active">
+  <div class="dog">🐶🌹</div>
+  <h1>I love you forever ❤️</h1>
+  <p>Just one small question…</p>
+  <button onclick="goTo2()">Tap here 💖</button>
+</div>
+
+<!-- Screen 2 -->
+<div id="s2" class="screen">
+  <h1>Will you be mine forever? 💍</h1>
+  <br>
+  <button onclick="goTo3()">Yes 😍</button>
+  <button onclick="goTo3()">YES 😘</button>
+</div>
+
+<!-- Screen 3 -->
+<div id="s3" class="screen">
+  <h1>Love Love Love 💖💖</h1>
+  <div class="name">MONIKA</div>
+  <p>
+    Monika,<br>
+    you are my today,<br>
+    my tomorrow,<br>
+    and every forever after 🌹
+  </p>
 </div>
 
 <script>
-const tap = document.getElementById("tap");
-const message = document.getElementById("message");
+function goTo2(){
+  document.getElementById("s1").classList.remove("active");
+  document.getElementById("s2").classList.add("active");
+}
 
-tap.addEventListener("click", () => {
-    tap.style.display = "none";
-    message.style.display = "block";
+function goTo3(){
+  document.getElementById("s2").classList.remove("active");
+  document.getElementById("s3").classList.add("active");
+  startRoses();
+}
 
-    for(let i = 0; i < 30; i++){
-        setTimeout(createHeart, i * 100);
-    }
-});
+function startRoses(){
+  const letters = "MONIKA";
+  for(let i=0;i<60;i++){
+    setTimeout(()=>createRose(letters[i % letters.length]), i*120);
+  }
+}
 
-function createHeart(){
-    const heart = document.createElement("div");
-    heart.className = "heart";
-    heart.innerHTML = "❤️";
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.bottom = "0px";
-    document.body.appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 3000);
+function createRose(letter){
+  const r = document.createElement("div");
+  r.className="rose";
+  r.innerHTML = "🌹"+letter;
+  r.style.left = Math.random()*100 + "vw";
+  r.style.top = "-40px";
+  document.body.appendChild(r);
+  setTimeout(()=>r.remove(),4000);
 }
 </script>
+
 </body>
 </html>
